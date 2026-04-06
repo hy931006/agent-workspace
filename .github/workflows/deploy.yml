@@ -1,0 +1,22 @@
+name: Deploy Agent Workspace
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v3
+        
+      - name: Setup
+        run: |
+          chmod +x */scripts/*.sh
+          chmod +x scripts/shared/*.sh
+          
+      - name: List Files
+        run: |
+          echo "=== Agent Workspace ==="
+          find . -type f \( -name "*.sh" -o -name "*.md" \) | sort
